@@ -6,6 +6,7 @@ from frappe.utils import now_datetime
 
 from drift_checker.collect import TRACKED, app_files_state, live_state, target_of, who_changed
 from drift_checker.compare import compare, fingerprint
+from drift_checker.export import export_items, exportable_apps, is_enabled
 
 BASELINE, APP_FILES, SNAPSHOT = "Baseline", "App Files (Git)", "Snapshot"
 
@@ -152,3 +153,37 @@ def import_snapshot(content: str) -> str:
 		frappe.throw(_("This is not a Drift Checker snapshot file."))
 	site = str(data.get("site") or "unknown site")
 	return create_snapshot(_("Imported from {0}").format(site), state=state, source_site=site).name
+
+
+@frappe.whitelist()
+def get_export_options() -> dict:
+	frappe.only_for("System Manager")
+	return {"enabled": is_enabled(), "apps": exportable_apps(), "site": frappe.local.site}
+
+
+@frappe.whitelist(methods=["POST"])
+def export_to_app(report: str, rows: str | list, app: str) -> dict:
+	"""Save reviewed changes to an app's files. Refuses a change that is no longer as reviewed."""
+	frappe.only_for("System Manager")
+	doc = frappe.get_doc("Drift Report", report)
+	selected = set(frappe.parse_json(rows))
+	items = [row for row in doc.get("items") if row.name in selected]
+	if not items or len(items) != len(selected):
+		frappe.throw(_("Choose at least one change from this report."))
+
+	current = {(c["doctype"], c["name"]): c for c in find_changes(doc.compared_with, doc.snapshot)[0]}
+	for row in items:
+		if row.change_type == "Deleted":
+			frappe.throw(_("A deleted customization cannot be exported. Remove it from the app files by hand."))
+		change = current.get((row.customization_type, row.customization))
+		if not change or json.dumps(change["fields"]) != row.details:
+			frappe.throw(
+				_("{0} is no longer as shown in this report. Run a new check first.").format(
+					frappe.bold(frappe.utils.escape_html(row.customization))
+				)
+			)
+
+	files = export_items([(row.customization_type, row.customization) for row in items], app)
+	for row in items:
+		row.db_set("exported_to", app)
+	return {"files": files}
