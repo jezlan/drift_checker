@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-12-22 20:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_daily_check",
+  "daily_comparison",
+  "alert_role"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enable_daily_check",
+   "fieldtype": "Check",
+   "label": "Check Every Day"
+  },
+  {
+   "default": "Baseline",
+   "depends_on": "enable_daily_check",
+   "fieldname": "daily_comparison",
+   "fieldtype": "Select",
+   "label": "Compare With",
+   "options": "Baseline\nApp Files (Git)"
+  },
+  {
+   "default": "System Manager",
+   "depends_on": "enable_daily_check",
+   "description": "Alerted once for each new set of changes.",
+   "fieldname": "alert_role",
+   "fieldtype": "Link",
+   "label": "Alert Users With Role",
+   "options": "Role"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-22 20:00:00",
+ "modified_by": "Administrator",
+ "module": "Drift Checker",
+ "name": "Drift Checker Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,132 @@
+{
+ "actions": [],
+ "autoname": "format:DRIFT-{YYYY}-{#####}",
+ "creation": "2026-12-22 20:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "compared_with",
+  "snapshot",
+  "cb1",
+  "checked_on",
+  "total_changes",
+  "added",
+  "changed",
+  "deleted",
+  "fingerprint",
+  "sb1",
+  "changes_html",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Clean\nDrift Found",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compared_with",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Compared With",
+   "options": "Baseline\nApp Files (Git)\nSnapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot",
+   "fieldtype": "Link",
+   "label": "Snapshot",
+   "options": "Drift Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Checked On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_changes",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Changes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "added",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Added",
+   "read_only": 1
+  },
+  {
+   "fieldname": "changed",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Changed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deleted",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Deleted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Fingerprint",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb1",
+   "fieldtype": "Section Break",
+   "label": "Changes"
+  },
+  {
+   "fieldname": "changes_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Items",
+   "options": "Drift Item",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-22 20:00:00",
+ "modified_by": "Administrator",
+ "module": "Drift Checker",
+ "name": "Drift Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

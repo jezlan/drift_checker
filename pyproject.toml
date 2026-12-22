@@ -1,0 +1,14 @@
+[project]
+name = "drift_checker"
+authors = [
+    { name = "Muhamed Jezlan", email = "jezlanukh@gmail.com"}
+]
+description = "Finds customizations changed on a Frappe site but missing from Git."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
