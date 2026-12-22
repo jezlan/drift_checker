@@ -20,8 +20,19 @@ Installing takes a first snapshot of the site and uses it as the baseline.
 - **Before deployment:** `bench --site <site> check-drift` or `... check-drift --against git`. Exits with 1 on drift.
 - **Compare two sites:** open a Drift Snapshot on site A, download it, then import it from the snapshot list on site B.
 
+## Export to an app
+
+In a Drift Report, click **Export to App** to save the changes you choose to the files of your own custom app.
+Drift Checker does not commit: review the files and commit them yourself.
+
+Export is off by default, because app files are shared by every site on the bench. To allow it for a site:
+
+```bash
+bench --site <site> set-config drift_checker_allow_export 1
+```
+
 ## Tests
 
 ```bash
-env/bin/python -m unittest drift_checker.tests.test_compare
+cd sites && ../env/bin/python -m unittest drift_checker.tests.test_compare drift_checker.tests.test_export
 ```

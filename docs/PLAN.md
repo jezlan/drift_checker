@@ -21,12 +21,19 @@ changed, who changed it and when.
 A site can be compared with its **baseline**, with **app files** (fixtures and exported customizations in
 the installed apps), or with a **snapshot from another site**.
 
+## Version 0.2: export to an app (built)
+
+- Saves chosen changes from a Drift Report to an app's `fixtures`; permissions go to its `custom` folder,
+  because Frappe replaces them from there instead of adding duplicates.
+- Updates a record in place if the app already has it, and refuses if another app has it.
+- Refuses a change that no longer matches the reviewed report.
+- Off by default, and never writes to Frappe's own apps.
+
 ## Later (one pull request each)
 
-1. Export approved changes to an app's fixtures in one click.
-2. Restore a single item to its baseline value.
-3. Flag fixture files that are not committed to Git yet.
-4. A weekly summary covering several client sites.
+1. Restore a single item to its baseline value.
+2. Flag fixture files that are not committed to Git yet.
+3. A weekly summary covering several client sites.
 
 ## Known limits
 
@@ -36,3 +43,6 @@ the installed apps), or with a **snapshot from another site**.
 - The user and time are those of the *latest* edit. They are unknown for permission resets and for changes
   made straight in SQL.
 - Upgrading an app can change customizations. Review the report after an upgrade, then accept a new baseline.
+- Deleted customizations cannot be exported. Remove them from the app files by hand.
+- If an app's `fixtures` hook has filters that leave a record out, a later `bench export-fixtures` removes it from
+  the file again. Check the Git diff after running that command.
